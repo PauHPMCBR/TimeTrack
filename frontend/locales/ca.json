@@ -775,7 +775,17 @@
                 "file_downloaded": "Fitxer descarregat",
                 "file_updated": "Fitxer actualitzat",
                 "file_deleted": "Fitxer eliminat",
-                "work_sessions_replaced": "Dia de fitxatge editat"
+                "work_sessions_replaced": "Dia de fitxatge editat",
+                "email_sent": "Correu enviat"
+            },
+            "emailKind": {
+                "registration": "Invitació",
+                "passwordReset": "Restabliment de contrasenya",
+                "inconsistencyReminder": "Recordatori de fitxatge",
+                "adminMonthlyReview": "Revisió mensual (administració)",
+                "monthlyApprovalRequest": "Sol·licitud de confirmació mensual",
+                "monthlyApprovalReminder": "Recordatori de confirmació mensual",
+                "newFile": "Nou fitxer"
             }
         }
     },

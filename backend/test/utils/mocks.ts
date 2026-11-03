@@ -54,6 +54,7 @@ export const createMockAppSettings = (
     endOfDayHour: 20,
     inconsistencyReminderMode: 'forced',
     monthlyApprovalReminderDays: 5,
+    workerConsultationAcknowledged: false,
     ...overrides,
 });
 

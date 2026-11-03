@@ -102,6 +102,19 @@ export default function AdminAuditPage() {
         return text !== key ? text : action;
     };
 
+    const emailKindLabel = (event: AuditEventRow) => {
+        if (event.action !== 'email_sent' || !event.metadata) return null;
+        try {
+            const kind = (JSON.parse(event.metadata) as { kind?: string }).kind;
+            if (!kind) return null;
+            const key = `admin.audit.emailKind.${kind}`;
+            const text = t(key);
+            return text !== key ? text : kind;
+        } catch {
+            return null;
+        }
+    };
+
     const selectClass =
         'rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-800';
     const dateInputClass =
@@ -221,6 +234,11 @@ export default function AdminAuditPage() {
                                     <span className="font-medium">
                                         {actionLabel(event.action)}
                                     </span>
+                                    {emailKindLabel(event) && (
+                                        <span className="text-zinc-500">
+                                            {emailKindLabel(event)}
+                                        </span>
+                                    )}
                                     <span className="truncate text-zinc-500">
                                         {event.actorName ?? '-'}
                                         {event.targetId

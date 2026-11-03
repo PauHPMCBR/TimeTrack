@@ -40,6 +40,16 @@ describe('getAppSettings toleranceMinutes', () => {
         expect(settings.toleranceMinutes).toBe(60);
     });
 
+    it('exposes workerConsultationAcknowledged from the stored document', async () => {
+        vi.mocked(AppSettings.findOne).mockResolvedValue({
+            workerConsultationAcknowledged: true,
+        } as any);
+
+        const settings = await getAppSettings();
+
+        expect(settings.workerConsultationAcknowledged).toBe(true);
+    });
+
     it('returns plain timetable entries when the stored value is Mongoose subdocuments', async () => {
         class Subdocument {
             $__ = { internal: true };

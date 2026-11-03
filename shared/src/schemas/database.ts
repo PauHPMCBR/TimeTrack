@@ -395,6 +395,7 @@ export const AuditActionSchema = z.enum([
     'work_sessions_replaced',
     'authorized_leave_changed',
     'work_day_record_updated',
+    'email_sent',
 ]);
 export type AuditAction = z.infer<typeof AuditActionSchema>;
 export const AuditEventSchema = z.object({

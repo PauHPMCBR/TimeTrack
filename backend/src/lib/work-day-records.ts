@@ -337,6 +337,27 @@ export async function ensureWorkDayRecordsForDay(todayKey: DateKey): Promise<num
     return ensureAllUserRecords(todayKey);
 }
 
+export async function ensureWorkDayRecordsForDate(key: DateKey): Promise<number> {
+    await dbConnect();
+    const eligible = await User.find(
+        {
+            registered: true,
+            deleted: { $ne: true },
+            checkInRequired: { $ne: false },
+        },
+        '_id trackingStartDate'
+    ).lean<(Pick<UserRow, 'trackingStartDate'> & { _id: string })[]>();
+
+    let created = 0;
+    for (const user of eligible) {
+        if (user.trackingStartDate && user.trackingStartDate > key) continue;
+        created += await writeWorkDayRecords(user._id.toString(), [key], {
+            onlyMissing: true,
+        });
+    }
+    return created;
+}
+
 async function ensureAllUserRecords(toKey: DateKey): Promise<number> {
     await dbConnect();
     const eligible = await User.find(

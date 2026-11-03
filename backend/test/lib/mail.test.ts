@@ -6,6 +6,19 @@ import {
     getSenderDisplayName,
     sendRegistrationInvite,
 } from '@/lib/mail';
+import { audit } from '@/lib/audit';
+
+vi.mock('@/lib/audit', () => ({
+    audit: vi.fn().mockResolvedValue(undefined),
+}));
+
+vi.mock('nodemailer', () => ({
+    default: {
+        createTransport: vi.fn(() => ({
+            sendMail: vi.fn().mockResolvedValue({ messageId: 'test' }),
+        })),
+    },
+}));
 
 const REG_VARS = {
     name: 'Pep Sallent',
@@ -225,6 +238,26 @@ describe('mail (email sending)', () => {
             ).resolves.toBeUndefined();
             expect(warn).toHaveBeenCalled();
             warn.mockRestore();
+        });
+
+        it('writes an email_sent audit event when the email is delivered', async () => {
+            vi.stubEnv('SMTP_HOST', 'smtp.example.com');
+            vi.stubEnv('EMAIL_FROM', 'no-reply@example.com');
+            vi.mocked(audit).mockClear();
+
+            await sendRegistrationInvite({
+                to: 'pep@example.com',
+                ...REG_VARS,
+            });
+
+            expect(audit).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    action: 'email_sent',
+                    targetType: 'email',
+                    targetId: 'pep@example.com',
+                    metadata: expect.objectContaining({ kind: 'registration' }),
+                })
+            );
         });
     });
 });

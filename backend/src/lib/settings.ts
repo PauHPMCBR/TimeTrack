@@ -30,6 +30,7 @@ export interface AppSettingsValues {
     timezone?: string;
     // Worker-facing privacy notice (RGPD arts. 13-14). Empty = not configured.
     privacyNoticeText?: string;
+    workerConsultationAcknowledged: boolean;
 }
 
 const DEFAULTS: AppSettingsValues = {
@@ -42,6 +43,7 @@ const DEFAULTS: AppSettingsValues = {
     inconsistencyReminderMode: 'forced',
     monthlyApprovalReminderDays: DEFAULT_MONTHLY_APPROVAL_REMINDER_DAYS,
     timezone: DEFAULT_TIMEZONE,
+    workerConsultationAcknowledged: false,
 };
 
 const CACHE_TTL_MS = 60 * 1000;
@@ -117,6 +119,8 @@ export async function getAppSettings(): Promise<AppSettingsValues> {
             DEFAULTS.monthlyApprovalReminderDays,
         timezone: settings.timezone ?? DEFAULTS.timezone,
         privacyNoticeText: settings.privacyNoticeText ?? '',
+        workerConsultationAcknowledged:
+            settings.workerConsultationAcknowledged ?? false,
     };
     cachedAt = Date.now();
 

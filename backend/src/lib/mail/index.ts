@@ -20,6 +20,7 @@ import {
     buildWorkerMonthlyApprovalMessage,
 } from './templates/monthlyApprovals';
 import { buildNewFileMessage, NewFileVars } from './templates/fileNotification';
+import { audit } from '@/lib/audit';
 import type { YearMonth } from 'shared/src/lib/day-key';
 
 export type { Language, YearMonth };
@@ -142,13 +143,13 @@ interface SendMailInput {
     html: string;
 }
 
-export async function sendMail(input: SendMailInput): Promise<void> {
+export async function sendMail(input: SendMailInput): Promise<boolean> {
     const smtp = getTransport();
     if (!smtp) {
         console.warn(
             `[mail] SMTP not configured (SMTP_HOST missing); skipping email to ${input.to}`
         );
-        return;
+        return false;
     }
 
     const from = process.env.EMAIL_FROM;
@@ -156,7 +157,7 @@ export async function sendMail(input: SendMailInput): Promise<void> {
         console.warn(
             `[mail] EMAIL_FROM not configured; skipping email to ${input.to}`
         );
-        return;
+        return false;
     }
 
     const fromName = getSenderDisplayName();
@@ -168,6 +169,7 @@ export async function sendMail(input: SendMailInput): Promise<void> {
         text: input.text,
         html: input.html,
     });
+    return true;
 }
 
 interface SendEmailInput {
@@ -185,12 +187,20 @@ export async function sendEmail(
     const message = buildMessage(kind, lang, input.vars);
 
     try {
-        await sendMail({
+        const sent = await sendMail({
             to: input.to,
             subject: message.subject,
             text: message.text,
             html: message.html,
         });
+        if (sent) {
+            await audit({
+                action: 'email_sent',
+                targetType: 'email',
+                targetId: input.to,
+                metadata: { kind, subject: message.subject },
+            });
+        }
     } catch (error) {
         console.error(`[mail] Failed to send ${kind} email:`, error);
     }

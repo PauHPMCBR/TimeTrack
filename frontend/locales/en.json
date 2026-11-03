@@ -775,7 +775,17 @@
                 "file_downloaded": "File downloaded",
                 "file_updated": "File updated",
                 "file_deleted": "File deleted",
-                "work_sessions_replaced": "Day edited"
+                "work_sessions_replaced": "Day edited",
+                "email_sent": "Email sent"
+            },
+            "emailKind": {
+                "registration": "Invitation",
+                "passwordReset": "Password reset",
+                "inconsistencyReminder": "Time-tracking reminder",
+                "adminMonthlyReview": "Monthly review (admin)",
+                "monthlyApprovalRequest": "Monthly confirmation request",
+                "monthlyApprovalReminder": "Monthly confirmation reminder",
+                "newFile": "New file"
             }
         }
     },

@@ -2,7 +2,10 @@ import dbConnect from '@/lib/mongodb';
 import { User } from '@/models';
 import { findActiveDaySessions } from '@/repositories/work-day-sessions-repository';
 import { findOneWorkDayRecord } from '@/repositories/work-day-record-repository';
-import { ensureWorkDayRecordsForDay } from '@/lib/work-day-records';
+import {
+    ensureWorkDayRecordsForDate,
+    ensureWorkDayRecordsForDay,
+} from '@/lib/work-day-records';
 import { getAppSettings } from '@/lib/settings';
 import { dateKey, timeKeyInTz } from '@/lib/date-key';
 import type { DateKey } from 'shared/src/lib/day-key';
@@ -66,6 +69,8 @@ export async function runDailyInconsistencyReminder(
             disabled: true,
         };
     }
+
+    await ensureWorkDayRecordsForDate(dateKeyStr);
 
     const users = await User.find(
         { registered: true, deleted: { $ne: true }, checkInRequired: { $ne: false } },

@@ -775,7 +775,17 @@
                 "file_downloaded": "Archivo descargado",
                 "file_updated": "Archivo actualizado",
                 "file_deleted": "Archivo eliminado",
-                "work_sessions_replaced": "Día de fichaje editado"
+                "work_sessions_replaced": "Día de fichaje editado",
+                "email_sent": "Correo enviado"
+            },
+            "emailKind": {
+                "registration": "Invitación",
+                "passwordReset": "Restablecimiento de contraseña",
+                "inconsistencyReminder": "Recordatorio de fichaje",
+                "adminMonthlyReview": "Revisión mensual (administración)",
+                "monthlyApprovalRequest": "Solicitud de confirmación mensual",
+                "monthlyApprovalReminder": "Recordatorio de confirmación mensual",
+                "newFile": "Nuevo archivo"
             }
         }
     },

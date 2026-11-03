@@ -25,6 +25,7 @@ vi.mock('@/lib/mail', () => ({
 
 vi.mock('@/lib/work-day-records', () => ({
     ensureWorkDayRecordsForDay: vi.fn().mockResolvedValue(0),
+    ensureWorkDayRecordsForDate: vi.fn().mockResolvedValue(0),
 }));
 
 vi.mock('@/repositories/work-day-record-repository', () => ({
@@ -47,6 +48,7 @@ import { User, WorkDaySessions } from '@/models';
 import { findOneWorkDayRecord } from '@/repositories/work-day-record-repository';
 import { sendInconsistencyReminder } from '@/lib/mail';
 import { getAppSettings } from '@/lib/settings';
+import { ensureWorkDayRecordsForDate } from '@/lib/work-day-records';
 import type { DateKey } from 'shared/src/lib/day-key';
 import { runDailyInconsistencyReminder } from '@/lib/reminders';
 import { createMockAppSettings } from '../utils/mocks';
@@ -118,6 +120,7 @@ describe('runDailyInconsistencyReminder', () => {
 
         const summary = await runDailyInconsistencyReminder(DATE as DateKey);
 
+        expect(ensureWorkDayRecordsForDate).toHaveBeenCalledWith(DATE);
         expect(sendInconsistencyReminder).toHaveBeenCalledTimes(1);
         expect(sendInconsistencyReminder).toHaveBeenCalledWith(
             expect.objectContaining({
