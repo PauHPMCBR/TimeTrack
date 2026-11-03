@@ -45,7 +45,11 @@ export default withApi(
 
             // Resolve actors to display names for the review UI.
             const actorIds = Array.from(
-                new Set(events.map((e) => e.actorId).filter(Boolean))
+                new Set(
+                    events
+                        .map((e) => e.actorId)
+                        .filter((id): id is string => Boolean(id))
+                )
             );
             const actors = actorIds.length
                 ? await User.find(
@@ -58,7 +62,7 @@ export default withApi(
             const rows: AuditEventRow[] = events.map((e) => ({
                 ...e,
                 _id: String(e._id),
-                actorName: nameById.get(e.actorId),
+                actorName: e.actorId ? nameById.get(e.actorId) : undefined,
             }));
 
             res.status(200).json({

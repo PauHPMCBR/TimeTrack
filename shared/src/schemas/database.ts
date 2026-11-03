@@ -400,7 +400,7 @@ export const AuditActionSchema = z.enum([
 export type AuditAction = z.infer<typeof AuditActionSchema>;
 export const AuditEventSchema = z.object({
     // Actor: the authenticated user id, empty for unauthenticated events.
-    actorId: z.string().default(''),
+    actorId: z.string().default('').optional(),
     action: AuditActionSchema,
     // What the action touched (e.g. 'user', 'settings', 'file', 'work_session_day').
     targetType: z.string().default('').optional(),
